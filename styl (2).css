@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tug'ilgan sanangizni kiriting</title>
+  <link rel="stylesheet" href="styl (2).css" />
+</head>
+<body>
+
+  <div class="container">
+    <h2>Tug'ilgan sanangizni kiriting</h2>
+    <select id="day" aria-label="Kun tanlash">
+      <option value="" disabled selected>Kun tanlang</option>
+    </select>
+    <select id="month" aria-label="Oy tanlash">
+      <option value="" disabled selected>Oy tanlang</option>
+    </select>
+    <input type="number" id="year" placeholder="Yil (masalan: 2005)" min="1900" max="2025" aria-label="Yil kiritish" />
+    <button id="checkBtn">Tekshirish</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

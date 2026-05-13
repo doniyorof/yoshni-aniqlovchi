@@ -1,0 +1,70 @@
+const daySelect = document.getElementById('day');
+const monthSelect = document.getElementById('month');
+const yearInput = document.getElementById('year');
+const resultDiv = document.getElementById('result');
+const checkBtn = document.getElementById('checkBtn');
+
+const months = ['Yanvar', 'Fevral', 'Mart', 'Aprel', 'May', 'Iyun', 'Iyul', 'Avgust', 'Sentabr', 'Oktabr', 'Noyabr', 'Dekabr'];
+
+// Kunlarni dropdownga qo'shish
+for(let i = 1; i <= 31; i++) {
+  let option = document.createElement('option');
+  option.value = i;
+  option.textContent = i;
+  daySelect.appendChild(option);
+}
+
+// Oylarni dropdownga qo'shish
+months.forEach((month, index) => {
+  let option = document.createElement('option');
+  option.value = index + 1;
+  option.textContent = month;
+  monthSelect.appendChild(option);
+});
+
+function isValidDate(year, month, day) {
+  // Yil, oy, kun haqiqiyligini tekshirish uchun oddiy funksiya
+  const date = new Date(year, month - 1, day);
+  return (date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day);
+}
+
+checkBtn.addEventListener('click', () => {
+  const day = parseInt(daySelect.value);
+  const month = parseInt(monthSelect.value);
+  const year = parseInt(yearInput.value);
+
+  // To'liq to'ldirilganligini tekshirish
+  if(!day || !month || !year) {
+    resultDiv.classList.add('error');
+    resultDiv.textContent = 'Iltimos, barcha maydonlarni to‘ldiring.';
+    return;
+  }
+
+  // Sana haqiqiyligini tekshirish
+  if(!isValidDate(year, month, day)) {
+    resultDiv.classList.add('error');
+    resultDiv.textContent = 'Bunday sana mavjud emas.';
+    return;
+  }
+
+  const today = new Date();
+  const birthDate = new Date(year, month - 1, day);
+
+  // Kelajak sanasini tekshirish
+  if(birthDate > today) {
+    resultDiv.classList.add('error');
+    resultDiv.textContent = "Tug'ilgan sana kelajakda bo'lishi mumkin emas.";
+    return;
+  }
+
+  // Yoshingizni hisoblash
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const m = today.getMonth() - birthDate.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+    age--;
+  }
+
+  resultDiv.classList.remove('error');
+  resultDiv.textContent = `Siz ${day} ${months[month-1]} ${year}-yilda tug'ilgansiz. Sizning yoshingiz: ${age} yosh.`;
+});
+
